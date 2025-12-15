@@ -177,9 +177,11 @@ bool SDL_WaitProcess(SDL_Process *process, bool block, int *exitcode)
     if (SDL_SYS_WaitProcess(process, block, &process->exitcode)) {
         process->alive = false;
         if (exitcode) {
+#ifdef SIL_SDL_PATCH_REMOVE
             if (process->background) {
                 process->exitcode = 0;
             }
+#endif // SIL_SDL_PATCH_REMOVE
             *exitcode = process->exitcode;
         }
         return true;
