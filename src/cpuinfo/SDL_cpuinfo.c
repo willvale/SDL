@@ -1068,7 +1068,8 @@ static Uint32 SDL_GetCPUFeatures(void)
             SDL_CPUFeatures |= CPU_HAS_SVE2;
             SDL_SIMDAlignment = SDL_max(SDL_SIMDAlignment, 16);
         }
-        SDL_CPUFeatures &= SDL_CPUFeatureMaskFromHint();
+// SIL: Disable hint masking of CPU features to save time
+//      SDL_CPUFeatures &= SDL_CPUFeatureMaskFromHint();
     }
     return SDL_CPUFeatures;
 }
